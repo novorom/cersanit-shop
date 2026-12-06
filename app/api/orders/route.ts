@@ -85,8 +85,8 @@ ${itemsList}
       success: true,
       message: 'Заказ успешно отправлен',
     })
-  } catch (error) {
-    console.error('Order processing error:', error)
+  } catch {
+    console.error('Order processing error')
     return NextResponse.json(
       { error: 'Ошибка при обработке заказа' },
       { status: 500 }
