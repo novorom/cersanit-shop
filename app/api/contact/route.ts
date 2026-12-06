@@ -36,7 +36,6 @@ export async function POST(request: NextRequest) {
     console.log('[v0] Contact API received POST request')
     
     const body: ContactRequest = await request.json()
-    console.log('[v0] Contact data:', { name: body.name, email: body.email, phone: body.phone, messageLength: body.message?.length })
 
     if (!body.name || !body.email || !body.message) {
       console.log('[v0] Missing required fields')
@@ -65,8 +64,8 @@ ${body.message}
       success: true,
       message: 'Сообщение успешно отправлено',
     })
-  } catch (error) {
-    console.error('[v0] Contact form processing error:', error)
+  } catch {
+    console.error('[v0] Contact form processing error')
     return NextResponse.json(
       { error: 'Ошибка при отправке сообщения' },
       { status: 500 }
