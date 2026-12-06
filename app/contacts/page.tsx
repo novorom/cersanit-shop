@@ -12,6 +12,7 @@ export default function ContactsPage() {
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [submitFailed, setSubmitFailed] = useState(false)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -23,37 +24,24 @@ export default function ContactsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    
-    console.log('[v0] Form submitted with data:', formData)
-    
+    setSubmitFailed(false)
+    setSubmitted(false)
+
     try {
-      console.log('[v0] Sending POST to /api/contact')
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       })
 
-      console.log('[v0] Response status:', response.status)
-      
-      if (!response.ok) {
-        const errorText = await response.text()
-        console.error('[v0] Response error:', errorText)
-        throw new Error('Failed to send message')
-      }
+      if (!response.ok) throw new Error('Contact form request failed')
+      await response.json()
 
-      const data = await response.json()
-      console.log('[v0] Message sent successfully:', data)
-      
       setSubmitted(true)
       setFormData({ name: '', email: '', phone: '', message: '' })
-      
-      setTimeout(() => {
-        setSubmitted(false)
-      }, 5000)
-    } catch (error) {
-      console.error('[v0] Error sending message:', error)
-      alert('Ошибка при отправке сообщения. Пожалуйста, попробуйте позже.')
+      setTimeout(() => setSubmitted(false), 5000)
+    } catch {
+      setSubmitFailed(true)
     }
   }
 
@@ -200,6 +188,14 @@ export default function ContactsPage() {
             {submitted && (
               <div className="mb-6 p-4 rounded-lg bg-green-50 border border-green-200 text-green-800">
                 ✓ Спасибо! Ваше сообщение отправлено. Мы свяжемся с вами в ближайшее время.
+              </div>
+            )}
+
+            {submitFailed && (
+              <div role="alert" className="mb-6 p-4 rounded-lg border border-destructive/30 bg-destructive/10 text-foreground">
+                Не удалось подтвердить отправку сообщения. Позвоните нам по номеру{' '}
+                <a className="underline" href="tel:+79052050900">+7 905 205 09 00</a>{' '}
+                или напишите на <a className="underline" href="mailto:novorom@mail.ru">novorom@mail.ru</a>.
               </div>
             )}
 

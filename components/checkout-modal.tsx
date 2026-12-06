@@ -29,12 +29,14 @@ export function CheckoutModal({
   const [name, setName] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const [submitFailed, setSubmitFailed] = useState(false)
 
   if (!isOpen) return null
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    setSubmitFailed(false)
 
     if (!name.trim()) {
       setError('Пожалуйста, введите ваше имя')
@@ -75,10 +77,8 @@ export function CheckoutModal({
       setError('')
       // Close modal on success
       onClose()
-    } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Ошибка при отправке заказа'
-      setError(errorMessage)
-      console.error('[v0] Checkout error:', errorMessage)
+    } catch {
+      setSubmitFailed(true)
     } finally {
       setIsLoading(false)
     }
@@ -185,6 +185,16 @@ export function CheckoutModal({
               className="w-full h-10 rounded-lg border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-primary transition-all"
             />
           </div>
+
+          {submitFailed && (
+            <div role="alert" className="p-3 rounded-lg bg-destructive/10 border border-destructive/30">
+              <p className="text-sm text-foreground">
+                Не удалось подтвердить отправку заказа. Позвоните нам по номеру{' '}
+                <a className="underline" href="tel:+79052050900">+7 905 205 09 00</a>{' '}
+                или напишите на <a className="underline" href="mailto:novorom@mail.ru">novorom@mail.ru</a>.
+              </p>
+            </div>
+          )}
 
           {/* Error message */}
           {error && (
