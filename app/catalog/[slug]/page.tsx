@@ -28,7 +28,7 @@ export async function generateMetadata({
   const product = products.find((p) => p.slug === slug)
 
   if (!product) {
-    return { title: "Товар не найден | Керамогранит Опт", robots: { index: false, follow: true } }
+    return { title: "Товар не найден", robots: { index: false, follow: true } }
   }
 
   const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type ?? "")
@@ -37,10 +37,11 @@ export async function generateMetadata({
   const priceText = hasPrice
     ? `Актуальная цена ${product.price_retail.toLocaleString("ru-RU")} ${priceUnit}.`
     : "Уточните актуальную цену и наличие у менеджера."
-  const productType = product.product_type || "Плитка"
-  const productFormat = product.format ? ` ${product.format}` : ""
-  const productBrand = product.brand ? ` — ${product.brand}` : ""
-  const title = `${productType} ${product.name}${productFormat}${productBrand} — купить в СПб${hasPrice ? ` от ${product.price_retail.toLocaleString("ru-RU")} ${priceUnit}` : ", цена по запросу"}`
+  const cleanName = product.name.replace(/\s*\([^)]*\)\s*$/, "").trim()
+  const includes = (part?: string) => Boolean(part && cleanName.toLowerCase().includes(part.toLowerCase()))
+  const productFormat = product.format && !includes(product.format) && /\d/.test(product.format) ? ` ${product.format}` : ""
+  const productBrand = product.brand && !includes(product.brand) ? ` — ${product.brand}` : ""
+  const title = `${cleanName}${productFormat}${productBrand} — купить в СПб`
 
   // Уникальное описание: комбинируем характеристики + SEO текст коллекции
   const collectionSeo = product.collection ? getCollectionSeo(product.collection) : null
@@ -53,12 +54,15 @@ export async function generateMetadata({
     `${product.color ? ` Цвет: ${product.color}.` : ""}` +
     `${product.format ? ` Формат ${product.format} см.` : ""}` +
     `${appText}` +
-    ` Склад в Янино, самовывоз и доставка по СПб и ЛО. Артикул: ${product.sku}.`
+    ((product.stock_yanino ?? 0) > 0
+      ? " Самовывоз со склада в Янино; доставку по СПб и ЛО уточняйте."
+      : " Наличие и срок поставки уточняйте.")
 
   return {
     title,
     description: description.slice(0, 300),
     alternates: { canonical: `${SITE_URL}/catalog/${product.slug}` },
+    ...(product.slug === "-" ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description: description.slice(0, 300),
@@ -103,23 +107,17 @@ export default async function ProductPage({
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: (product.description || (collectionSeo?.about
-      ? `${collectionSeo.about} ${collectionSeo.application}`
-      : `${product.name} — керамическая плитка или керамогранит${product.brand ? ` бренда ${product.brand}` : ""}. Склад в Янино, самовывоз и доставка по Санкт-Петербургу и Ленинградской области.`)).slice(0, 300),
+    description: `${product.name}. Цена и наличие указаны на странице товара.`,
     ...(schemaIdentifier(product.sku || product.id, 50) ? { sku: schemaIdentifier(product.sku || product.id, 50) } : {}),
     ...(schemaIdentifier(product.bsu) ? { mpn: schemaIdentifier(product.bsu) } : {}),
     ...(product.brand ? { brand: { "@type": "Brand", name: product.brand } } : {}),
     ...(product.main_image ? { image: [product.main_image] } : {}),
-    itemCondition: "https://schema.org/NewCondition",
-    ...(product.price_retail > 0 ? { offers: {
+    offers: {
       "@type": "Offer",
       "price": product.price_retail,
       "priceCurrency": "RUB",
-      "availability": (product.stock_yanino ?? 0) > 0
-        ? "https://schema.org/InStock"
-        : (product.stock_factory ?? 0) > 0
-          ? "https://schema.org/PreOrder"
-          : "https://schema.org/OutOfStock",
+      "itemCondition": "https://schema.org/NewCondition",
+      ...((product.stock_yanino ?? 0) > 0 ? { availability: "https://schema.org/InStock" } : {}),
       "seller": {
         "@type": "Organization",
         "name": "Керамогранит Опт",
@@ -135,7 +133,7 @@ export default async function ProductPage({
         "returnFees": "https://schema.org/FreeReturn",
         "description": "Бесплатный возврат принимается на складе в Янино при условии, что товарный вид упаковки не нарушен.",
       },
-    } } : {}),
+    },
     ...(product.color ? { color: product.color } : {}),
     ...(product.material_type ? { material: product.material_type } : {}),
     ...(product.width && product.length
