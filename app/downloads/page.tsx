@@ -47,7 +47,7 @@ const sections = [
     title: "Каталоги продукции",
     desc: "Актуальный ассортимент плитки с характеристиками и изображениями.",
     items: [
-      { name: "Онлайн-каталог нашего склада — все товары в наличии", format: "Онлайн", url: "/catalog", ext: false, highlight: true },
+      { name: "Онлайн-каталог: проверьте наличие в карточке товара", format: "Онлайн", url: "/catalog", ext: false, highlight: true },
       { name: "Каталог коллекций Lincer с описаниями", format: "Онлайн", url: "/collections", ext: false },
       { name: "Каталог Lincer 2024–2025 (PDF)", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/66f/s1vcj280vz582d3zfif1takjhbrwaa35/Lincer_2d_2024_2025_light.pdf", ext: true },
     ],
