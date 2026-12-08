@@ -108,13 +108,13 @@ export function CheckoutModal({
           <div className="flex justify-between text-sm mb-2">
             <span className="text-foreground/60">Доставка</span>
             <span className="font-semibold text-foreground">
-              {total > 10000 ? 'Бесплатно' : '500 ₽'}
+              По договорённости
             </span>
           </div>
           <div className="border-t border-border pt-2 mt-2 flex justify-between">
-            <span className="font-semibold text-foreground">Итого:</span>
+            <span className="font-semibold text-foreground">Итого без доставки:</span>
             <span className="text-lg font-bold text-primary">
-              {(total + (total > 10000 ? 0 : 500)).toLocaleString('ru-RU')} ₽
+              {total.toLocaleString('ru-RU')} ₽
             </span>
           </div>
         </div>

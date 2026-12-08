@@ -2,14 +2,7 @@
 
 import { useState } from "react"
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react"
-
-// Прокси-CDN: WebP, кэш, в 3-5 раз легче
-function optimizeImage(url: string | undefined | null, width = 800): string {
-  if (!url || typeof url !== "string" || url.startsWith("/")) return url ?? ""
-  const clean = url.replace("https://", "").replace("http://", "")
-  return `https://images.weserv.nl/?url=${clean}&w=${width}&output=webp&q=80&il`
-}
-
+import { ProductPhoto } from "@/components/product-photo"
 
 interface InteriorPhotosProps {
   images: string[]
@@ -46,8 +39,9 @@ export function InteriorPhotos({ images, productName, collectionName }: Interior
             style={{ aspectRatio: "4/3" }}
             aria-label={`Интерьер ${i + 1}`}
           >
-            <img
-              src={optimizeImage(url, 600)}
+            <ProductPhoto
+              sources={[url]}
+              sourceWidth={600}
               alt={`${productName} в интерьере — фото ${i + 1}`}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
               loading="lazy"
@@ -69,8 +63,9 @@ export function InteriorPhotos({ images, productName, collectionName }: Interior
             className="relative max-h-[90vh] max-w-5xl w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
-              src={optimizeImage(shown[lightbox], 1200)}
+            <ProductPhoto
+              sources={[shown[lightbox]]}
+              sourceWidth={1200}
               alt={`${productName} в интерьере — фото ${lightbox + 1}`}
               className="w-full h-full object-contain max-h-[80vh] rounded-xl"
             />

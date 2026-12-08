@@ -164,30 +164,32 @@ export function HomeContent() {
       </section>
 
       {/* Popular Products Section */}
-      <section className="py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="flex items-end justify-between mb-8 lg:mb-10">
-            <div>
-              <h2 className="text-2xl lg:text-3xl font-bold text-foreground text-balance">
-                Популярные товары
-              </h2>
-              <p className="mt-2 text-muted-foreground">Лучшие предложения по отзывам покупателей</p>
+      {popularProducts.length > 0 && (
+        <section className="py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4">
+            <div className="flex items-end justify-between mb-8 lg:mb-10">
+              <div>
+                <h2 className="text-2xl lg:text-3xl font-bold text-foreground text-balance">
+                  Популярные товары
+                </h2>
+                <p className="mt-2 text-muted-foreground">Лучшие предложения по отзывам покупателей</p>
+              </div>
+              <Link
+                href="/catalog"
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+              >
+                Все товары
+                <ChevronRight className="h-4 w-4" />
+              </Link>
             </div>
-            <Link
-              href="/catalog"
-              className="hidden sm:flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
-            >
-              Все товары
-              <ChevronRight className="h-4 w-4" />
-            </Link>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+              {popularProducts.map((product, index) => (
+                <ProductCard key={product.id} product={product} priority={index < 4} />
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-            {popularProducts.map((product, index) => (
-              <ProductCard key={product.id} product={product} priority={index < 4} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Collections Section */}
       <section className="py-16 lg:py-20 bg-muted/50">
