@@ -6,6 +6,7 @@ import { getCollectionSeo } from "@/lib/collection-seo"
 import { ProductPageClient } from "./product-client"
 import { ProductCard } from "@/components/product-card"
 import { notFound } from "next/navigation"
+import { getLincerPilotOffer, LINCER_PILOT_CHECKED_ON, withLincerPilotOffer } from "@/lib/lincer-pilot-offers"
 
 const SITE_URL = "https://www.opt-plitki-spb.ru"
 
@@ -25,7 +26,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const product = products.find((p) => p.slug === slug)
+  const catalogProduct = products.find((p) => p.slug === slug)
+  const product = catalogProduct && withLincerPilotOffer(catalogProduct)
 
   if (!product) {
     return { title: "Товар не найден", robots: { index: false, follow: true } }
@@ -34,8 +36,9 @@ export async function generateMetadata({
   const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type ?? "")
   const priceUnit = isUnit ? "₽/шт" : "₽/м²"
   const hasPrice = product.price_retail > 0
+  const pricePrefix = getLincerPilotOffer(product) ? `Цена на ${LINCER_PILOT_CHECKED_ON}` : "Актуальная цена"
   const priceText = hasPrice
-    ? `Актуальная цена ${product.price_retail.toLocaleString("ru-RU")} ${priceUnit}.`
+    ? `${pricePrefix}: ${product.price_retail.toLocaleString("ru-RU")} ${priceUnit}.`
     : "Уточните актуальную цену и наличие у менеджера."
   const cleanName = product.name.replace(/\s*\([^)]*\)\s*$/, "").trim()
   const includes = (part?: string) => Boolean(part && cleanName.toLowerCase().includes(part.toLowerCase()))
@@ -83,7 +86,8 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const product = products.find((p) => p.slug === slug)
+  const catalogProduct = products.find((p) => p.slug === slug)
+  const product = catalogProduct && withLincerPilotOffer(catalogProduct)
 
   if (!product) {
     notFound()
@@ -102,8 +106,12 @@ export default async function ProductPage({
     ? `https://images.weserv.nl/?url=${rawImage.replace("https://", "").replace("http://", "")}&w=900&output=webp&q=80&il`
     : null
 
-  // Schema.org Product — SSR для Яндекса
-  const productSchema = product.price_retail > 0 ? {
+  const supplierPilot = getLincerPilotOffer(product)
+  const displayPrice = product.price_retail > 0
+    ? `${supplierPilot ? `Цена на ${LINCER_PILOT_CHECKED_ON}` : "Цена"}: ${product.price_retail} ${priceUnit}.`
+    : "Цена по запросу."
+  // Do not publish dated public supplier prices as live merchant Offer data.
+  const productSchema = product.price_retail > 0 && !supplierPilot ? {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -210,7 +218,7 @@ export default async function ProductPage({
               <p>{collectionSeo.application}</p>
               <p>
                 Купить <strong>{product.name}</strong> в Санкт-Петербурге с доставкой на склад Янино.
-                {product.price_retail > 0 ? `Цена ${product.price_retail} ${priceUnit}.` : "Цена по запросу."}
+                {displayPrice}
                 {product.surface ? ` Поверхность: ${product.surface}.` : ""}
                 {product.wear_class ? ` Класс износостойкости: ${product.wear_class}.` : ""}
                 {product.slip_class ? ` Класс скользкости: ${product.slip_class}.` : ""}
@@ -244,7 +252,7 @@ export default async function ProductPage({
               {product.color ? ` Цвет: ${product.color}.` : ""}
               {" "}Сертифицирована в России. {(product.stock_yanino ?? 0) > 0 ? "В наличии на складе в Янино-1 (СПб)." : "Наличие и срок поставки уточняйте перед заказом."}
               Самовывоз бесплатный. Доставка по Санкт-Петербургу и Ленинградской области
-              от 1 рабочего дня. {product.price_retail > 0 ? `Цена ${product.price_retail} ${priceUnit}.` : "Цена по запросу."} Артикул: {product.sku}.
+              от 1 рабочего дня. {displayPrice} Артикул: {product.sku}.
             </p>
           </div>
         </section>

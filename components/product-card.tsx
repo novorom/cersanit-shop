@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Heart } from "lucide-react"
 import type { Product } from "@/lib/products-data"
 import { ProductPhoto } from "@/components/product-photo"
+import { getLincerPilotOffer, LINCER_PILOT_CHECKED_ON, withLincerPilotOffer } from "@/lib/lincer-pilot-offers"
 
 interface ProductCardProps {
   product: Product
@@ -13,9 +14,11 @@ interface ProductCardProps {
 
 const PCS_TYPES = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"]
 
-export function ProductCard({ product, priority = false }: ProductCardProps) {
+export function ProductCard({ product: catalogProduct, priority = false }: ProductCardProps) {
   const [isFavorite, setIsFavorite] = useState(false)
 
+  const product = withLincerPilotOffer(catalogProduct)
+  const supplierOffer = getLincerPilotOffer(product)
   const yanino = product.stock_yanino ?? 0
   const factory = product.stock_factory ?? 0
   const totalStock = yanino + factory
@@ -89,7 +92,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
           )}
           {totalStock === 0 && (
             <span className="px-2 py-0.5 rounded-md bg-amber-500/90 text-white text-[11px] font-medium backdrop-blur-sm">
-              Под заказ
+              {supplierOffer?.availability === "supplier_stock" ? "Наличие уточняйте" : "Под заказ"}
             </span>
           )}
         </div>
@@ -113,6 +116,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             </span>
           )}
         </div>
+        {supplierOffer && <span className="text-[11px] text-muted-foreground">Цена на {LINCER_PILOT_CHECKED_ON}</span>}
         <span className="text-xs text-muted-foreground">
           {product.surface} / {product.color}
         </span>
