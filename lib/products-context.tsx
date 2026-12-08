@@ -2,7 +2,10 @@
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react"
 import type { Product } from "@/lib/products-data"
-import { products as initialProducts } from "@/lib/products-data"
+import { products as catalogProducts } from "@/lib/products-data"
+import { withVerifiedLincerPhoto } from "@/lib/verified-lincer-photos"
+
+const initialProducts = catalogProducts.map(withVerifiedLincerPhoto)
 
 interface ProductsContextType {
   products: Product[]
