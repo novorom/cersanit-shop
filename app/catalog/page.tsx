@@ -7,9 +7,12 @@ const CATALOG_URL = "https://www.opt-plitki-spb.ru/catalog"
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const params = await searchParams
-  const hasFilters = Object.values(params).some((value) => value !== undefined)
+  const hasFilters = ["collection", "product_type", "search"].some((key) => {
+    const value = params[key]
+    return (Array.isArray(value) ? value : [value]).some((entry) => Boolean(entry?.trim()))
+  })
   return {
-  title: "Каталог плитки оптом и в розницу — купить керамогранит и плитку в СПб | Керамогранит Опт",
+  title: "Каталог плитки и керамогранита в СПб — оптом и в розницу",
   description: "Огромный каталог керамической плитки и керамогранита в Санкт-Петербурге. Купить оптом и в розницу напрямую со склада в Янино. Актуальные цены, фото, быстрая доставка по СПб и ЛО.",
   alternates: { canonical: CATALOG_URL },
   ...(hasFilters ? { robots: { index: false, follow: true } } : {}),

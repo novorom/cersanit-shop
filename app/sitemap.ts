@@ -108,7 +108,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const seenProductSlugs = new Set<string>()
   const productPages: MetadataRoute.Sitemap = products
     .filter((p) => {
-      if (!p.slug || seenProductSlugs.has(p.slug)) return false
+      if (!p.slug || p.slug === "-" || seenProductSlugs.has(p.slug)) return false
       seenProductSlugs.add(p.slug)
       return true
     })
@@ -116,14 +116,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const allImages: string[] = []
 
       // Основные фото товара
-      if (product.images) {
+      if (product.images?.length) {
         for (const img of product.images) {
           const urls = img.includes(";") ? img.split(";").map((s) => s.trim()).filter(Boolean) : [img]
           for (const url of urls) {
             if (url.startsWith("http") && !allImages.includes(url)) allImages.push(url)
           }
         }
-      } else if (product.main_image) {
+      } else if (product.main_image?.startsWith("http")) {
         allImages.push(product.main_image)
       }
 
