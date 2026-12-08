@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { SlidersHorizontal, ChevronRight, Grid3X3, LayoutGrid } from "lucide-react"
+import { matchesProductType, normalizeProductType, readProductTypes, withProductTypes } from "@/lib/catalog-product-types"
 import { filterOptions } from "@/lib/filter-options"
 import { ProductCard } from "@/components/product-card"
 import { CatalogFilters, MobileFilterDrawer } from "@/components/catalog-filters"
@@ -22,12 +23,13 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
   const searchParams = useSearchParams()
   const { products } = useProducts()
   const collectionSlug = searchParams.get("collection")
-  const productType = searchParams.get("product_type")
+  const productTypesKey = JSON.stringify(readProductTypes(searchParams))
+  const productTypes = useMemo(() => JSON.parse(productTypesKey) as string[], [productTypesKey])
   const searchQuery = searchParams.get("search") || ""
 
   const initialFilters = useMemo((): Record<string, string[]> => {
     const filters: Record<string, string[]> = {}
-    if (productType) filters.product_types = [productType]
+    if (productTypes.length) filters.product_types = productTypes
     if (collectionSlug) {
       const collectionName = collectionSlug
         .split("-")
@@ -36,29 +38,42 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
       filters.collections = [collectionName]
     }
     return filters
-  }, [productType, collectionSlug])
+  }, [productTypes, collectionSlug])
 
   const [activeFilters, setActiveFilters] = useState<Record<string, string[]>>(initialFilters)
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 100000])
 
   useEffect(() => {
-    const filters: Record<string, string[]> = {}
-    if (productType) filters.product_types = [productType]
-    if (collectionSlug) {
-      const collectionName = collectionSlug
-        .split("-")
-        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(" ")
-      filters.collections = [collectionName]
-    }
-    if (Object.keys(filters).length > 0) setActiveFilters(filters)
-  }, [productType, collectionSlug])
+    setActiveFilters((prev) => ({ ...prev, product_types: productTypes }))
+  }, [productTypes])
+
+  useEffect(() => {
+    setActiveFilters((prev) => ({ ...prev, collections: initialFilters.collections ?? [] }))
+  }, [collectionSlug]) // URL collection changed; leave unrelated user-selected filters in place.
 
   const [sort, setSort] = useState("name")
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [gridCols, setGridCols] = useState<3 | 4>(3)
 
   const handleFilterChange = (key: string, value: string) => {
+    if (key === "product_types") {
+      const current = activeFilters[key] || []
+      const next = current.includes(value)
+        ? current.filter((entry) => entry !== value)
+        : [...current, value]
+      const url = new URL(window.location.href)
+      url.search = withProductTypes(url, next).toString()
+      window.history.replaceState(null, "", url)
+      setActiveFilters((prev) => ({ ...prev, [key]: next }))
+      return
+    }
+
+    if (key === "collections" && value === initialFilters.collections?.[0] && activeFilters.collections?.includes(value)) {
+      const url = new URL(window.location.href)
+      url.searchParams.delete("collection")
+      window.history.replaceState(null, "", url)
+    }
+
     setActiveFilters((prev) => {
       const current = prev[key] || []
       const updated = current.includes(value)
@@ -68,7 +83,14 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
     })
   }
 
-  const handleClearAll = () => setActiveFilters({})
+  const handleClearAll = () => {
+    const url = new URL(window.location.href)
+    url.searchParams.delete("product_type")
+    url.searchParams.delete("collection")
+    window.history.replaceState(null, "", url)
+    setActiveFilters({})
+    setPriceRange([0, 100000])
+  }
 
   const filteredProducts = useMemo(() => {
     let result = products.length > 0 ? [...products] : [...initialProducts]
@@ -83,21 +105,27 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
     )
 
     if (searchQuery) {
-      const query = searchQuery.toLowerCase()
+      const query = searchQuery.trim().toLowerCase()
+      const searchType = normalizeProductType(query)
+      const categorySearch = filterOptions.product_types.some((type) => type === searchType)
       result = result.filter(
         (p) =>
           p.name.toLowerCase().includes(query) ||
           (p.sku ?? "").toLowerCase().includes(query) ||
           p.collection.toLowerCase().includes(query) ||
-          p.product_type.toLowerCase().includes(query)
+          p.product_type.toLowerCase().includes(query) ||
+          (categorySearch && matchesProductType(p, [searchType]))
       )
     }
 
     Object.entries(activeFilters).forEach(([key, values]) => {
       if (values.length === 0) return
+      if (key === "product_types") {
+        result = result.filter((p) => matchesProductType(p, values))
+        return
+      }
       result = result.filter((p) => {
         const fieldMap: Record<string, string> = {
-          product_types: "product_type",
           colors: "color",
           dimensions: "format",
           designs: "collection",
@@ -110,9 +138,6 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
         const record = p as unknown as Record<string, unknown>
         const productValue = record[field] as string
 
-        // Нормализация: "Керамическая плитка" → "Плитка"
-        const normalizedValues = values.map(v => v === "Керамическая плитка" ? "Плитка" : v === "Ступени" ? "Ступень" : v)
-
         if (key === "designs") {
           const designMapping = filterOptions.designCategoryMapping as Record<string, string[]>
           const matchedCollections = values.flatMap((v) => designMapping[v] || [])
@@ -123,7 +148,7 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
           if (productValue === "глянцевая" || productValue === "полированная") return true
         }
 
-        return normalizedValues.includes(productValue)
+        return values.includes(productValue)
       })
     })
 
