@@ -178,7 +178,8 @@ export function ProductPageClient({ slug }: { slug: string }) {
           {/* Gallery */}
           <div className="lg:w-1/2">
             <ProductGallery
-              images={product.images || []}
+              key={product.id}
+              images={[...(product.main_image ? [product.main_image] : []), ...(product.images ?? [])]}
               videoUrl={product.video_url}
               name={product.name}
             />
