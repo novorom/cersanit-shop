@@ -21,6 +21,7 @@ import { InteriorPhotos } from "@/components/interior-photos"
 import { ProductCard } from "@/components/product-card"
 import { useCart } from "@/lib/cart-context"
 import { useProducts } from "@/lib/products-context"
+import { getLincerPilotOffer, LINCER_PILOT_CHECKED_ON } from "@/lib/lincer-pilot-offers"
 import { QuickBuyModal } from "@/components/quick-buy-modal"
 import { roundOrderQuantity, whatsappHref } from "@/lib/order-contact"
 
@@ -138,6 +139,7 @@ export function ProductPageClient({ slug }: { slug: string }) {
     router.push("/cart")
   }
 
+  const supplierOffer = getLincerPilotOffer(product)
   const totalStock = (product.stock_yanino ?? 0) + (product.stock_factory ?? 0)
   const hasDiscount = product.price_retail > 0 && product.price_official && product.price_official > product.price_retail
   const priceUnit = isPiece ? "₽/шт" : "₽/м²"
@@ -264,12 +266,20 @@ export function ProductPageClient({ slug }: { slug: string }) {
               )}
             </div>
 
+            {supplierOffer && (
+              <p className="text-xs text-muted-foreground">
+                Цена Lincer на {LINCER_PILOT_CHECKED_ON}. <a href={supplierOffer.source} className="underline" target="_blank" rel="noopener noreferrer">Карточка поставщика</a>. Код Lincer: {supplierOffer.supplierItemCode}. Цену и наличие подтверждаем при заказе.
+              </p>
+            )}
+
             {/* Stock info */}
             <div className="flex flex-col gap-2 p-4 rounded-xl bg-background border border-border">
               <div className="flex items-center gap-2">
                 <div className={`h-2 w-2 rounded-full ${totalStock > 0 ? "bg-green-500" : "bg-destructive"}`} />
                 <span className="text-sm font-medium text-foreground">
-                  {totalStock > 0 ? "В наличии" : "Под заказ"}
+                  {supplierOffer?.availability === "supplier_stock"
+                    ? `У Lincer на ${LINCER_PILOT_CHECKED_ON}: ${supplierOffer.quantityAtSupplier.toLocaleString("ru-RU")} м²`
+                    : totalStock > 0 ? "В наличии" : "Под заказ"}
                 </span>
               </div>
               {totalStock > 0 && (
