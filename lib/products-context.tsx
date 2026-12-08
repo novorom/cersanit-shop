@@ -5,7 +5,9 @@ import type { Product } from "@/lib/products-data"
 import { products as catalogProducts } from "@/lib/products-data"
 import { withVerifiedLincerPhoto } from "@/lib/verified-lincer-photos"
 
-const initialProducts = catalogProducts.map(withVerifiedLincerPhoto)
+import { withLincerPilotOffer } from "@/lib/lincer-pilot-offers"
+
+const initialProducts = catalogProducts.map((product) => withLincerPilotOffer(withVerifiedLincerPhoto(product)))
 
 interface ProductsContextType {
   products: Product[]
