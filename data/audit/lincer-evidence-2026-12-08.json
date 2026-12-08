@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-12-08",
+  "sourceCatalogBlob": "b20058f350099bf418da48eef578b69291122ea0",
+  "sourceHistoricalDumpBlob": "af5a4712763e10d3a1d4721651ea99dceddc9ab0",
+  "sampling": "Purposeful: stairs, landing/product search priorities and assorted catalog products; not random.",
+  "notes": [
+    "Publication times for supplier price/stock did not come from a dealer export and are unknown. The audit date is not supplier data freshness.",
+    "No price or stock quantities are included. No row is approved for publication. /stroy is ILT, outside this LIN sample.",
+    "A source code may have an УТ- prefix or be all digits; preserve exact normalized codes. The existing Opt SKU may be a historical slug, not a manufacturer article.",
+    "Official supplier pages may report category/type inconsistent with their own title. CP4A516 requires variant review; no name-only automatic reclassification."
+  ],
+  "flows": {
+    "LIN": {
+      "supplier": "Lincer",
+      "scope": "regular catalog and collections",
+      "source": "https://lincer.ru/",
+      "dealerFeedConfirmed": false
+    },
+    "ILT": {
+      "supplier": "Iltima",
+      "scope": "/stroy",
+      "source": "https://iltima.ru/",
+      "dealerFeedConfirmed": false
+    }
+  },
+  "rows": [
+    {
+      "id": "lincer-400266",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/dd253400r_gr_stupen_mirabo_seryy_svetlyy_obreznoy/",
+      "opt": {
+        "article": "A-LS4O096\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00007164",
+        "article": "DD253400R\\GR",
+        "type": "Ступень",
+        "size": "30x60",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-400346",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/sg934900n_gr_an_stupen_uglovaya_boreale_seryy/",
+      "opt": {
+        "article": "A-LS4O096\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00002814",
+        "article": "SG934900N\\GR\\AN",
+        "type": "Ступень",
+        "size": "30x30",
+        "brand": "Kerama Marazzi",
+        "sourceObservedAge": "today (карточка/коллекция)",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-400345",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/sg934900n_gr_stupen_frontalnaya_boreale_seryy/",
+      "opt": {
+        "article": "A-LS4O096\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00004106",
+        "article": "SG934900N\\GR",
+        "type": "Ступень",
+        "size": "30x30",
+        "brand": "Kerama Marazzi",
+        "sourceObservedAge": "today (карточка/коллекция)",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-404745",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/puatu_miks_sg23032n_kg_20_23_1_kerama_maratstsi/",
+      "opt": {
+        "article": "puatu_miks_sg23032n_kg_20_23_1_kerama_maratstsi",
+        "type": "Керамогранит",
+        "size": "20x23,1",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "00038969",
+        "article": "SG23032N",
+        "type": "Керамогранит",
+        "size": "20x23,1",
+        "brand": "Kerama Marazzi",
+        "sourceObservedAge": "today (карточка/коллекция)",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-402700",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/8000n_beloe_solntse_glyantsevaya_plitka_dlya_sten_20x30_kerama_marazzi/",
+      "opt": {
+        "article": "8000n_beloe_solntse_glyantsevaya_plitka_dlya_sten_20x30_kerama_marazzi",
+        "type": "Керамогранит",
+        "size": "20x30",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "УТ-00011236",
+        "article": "8000N",
+        "type": "Керамическая плитка",
+        "size": "20x30",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "6 months ago",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "тип"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-401091",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/u100m_30_30_/",
+      "opt": {
+        "article": "u100m_30_30_",
+        "type": "Керамогранит",
+        "size": "30*30",
+        "brand": "Уральский гранит"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-401619",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/cp4a516_carpet_korichnevyy_temnyy_stupen_29_8_29_8_cersanit/",
+      "opt": {
+        "article": "A-WS4O116\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00010927",
+        "article": "CP4A516",
+        "type": "Керамогранит",
+        "size": "29,8х29,8",
+        "brand": "Cersanit (Церсанит)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "тип"
+      ],
+      "confidence": "высокая идентичность",
+      "variantReviewRequired": true
+    },
+    {
+      "id": "lincer-400348",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/sg935000n_gr_stupen_frontalnaya_boreale_seryy_tyemnyy/",
+      "opt": {
+        "article": "A-LS4O096\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00004151",
+        "article": "SG935000N\\GR",
+        "type": "Ступень",
+        "size": "30x30",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-403458",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/stupen_kleenaya_monte_tiberio_belyy_matovyy_33x80x0_9/",
+      "opt": {
+        "article": "stupen_kleenaya_monte_tiberio_belyy_matovyy_33x80x0_9",
+        "type": "Ступень",
+        "size": "33x80",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-403497",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/raduga_belyy_obreznoy_60x60x0_9/",
+      "opt": {
+        "article": "raduga_belyy_obreznoy_60x60x0_9",
+        "type": "Керамогранит",
+        "size": "60x60",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "УТ-00012803",
+        "article": "SG606220R",
+        "type": "Керамогранит",
+        "size": "60x60",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "5 months ago",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-401676",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/ws4o116_woodhouse_korichnevyy_stupen_29_7_59_8_cersanit/",
+      "opt": {
+        "article": "A-WS4O116\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00010803",
+        "article": "WS4O116",
+        "type": "Ступень",
+        "size": "29,7х59,8",
+        "brand": "Cersanit (Церсанит)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-400001",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/amati_modern_dekor_2sht_50_5_40_2_azori/",
+      "opt": {
+        "article": "15923",
+        "type": "Керамогранит",
+        "size": "59.6x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-400267",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/dd253500r_gr_stupen_mirabo_bezh_obreznoy/",
+      "opt": {
+        "article": "A-WS4O156\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00007162",
+        "article": "DD253500R\\GR",
+        "type": "Ступень",
+        "size": "30x60",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-400352",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/sg935200n_gr_an_stupen_uglovaya_boreale_korichnevyy/",
+      "opt": {
+        "article": "A-WS4O116\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00007263",
+        "article": "SG935200N\\GR\\AN",
+        "type": "Ступень",
+        "size": "30x30",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-404456",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/alleya_svetlaya_stupen_frontalnaya_30_30_sg906500n_gr_kerama_maratstsi/",
+      "opt": {
+        "article": "alleya_svetlaya_stupen_frontalnaya_30_30_sg906500n_gr_kerama_maratstsi",
+        "type": "Ступень",
+        "size": "30x30",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "00019154",
+        "article": "SG906500N\\GR",
+        "type": "Ступень",
+        "size": "30x30",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-401948",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/dd600120r_gcf_pro_stoun_bezhevyy_kleenaya_stupen_33_60_kerama_marazzi/",
+      "opt": {
+        "article": "A-WS4O156\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00013006",
+        "article": "DD600120R\\GCF",
+        "type": "Ступень",
+        "size": "33x60",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-404038",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/stupeni_plintusa_podstupenki/seryy_kg_tekhno2_stupen_kdt03a21v_300_300_7_kvadro_dekor/",
+      "opt": {
+        "article": "A-LS4O096\\J",
+        "type": "Ступень",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-401152",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/u111m_30_30_/",
+      "opt": {
+        "article": "DEL232D-60",
+        "type": "Керамогранит",
+        "size": "29.8x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-401071",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/uf004_120_60_/",
+      "opt": {
+        "article": "17120",
+        "type": "Керамогранит",
+        "size": "60x120",
+        "brand": "Cersanit"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-401680",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/ws6o526_woodhouse_seryy_svetlyy_mozaika_30_30_cersanit/",
+      "opt": {
+        "article": "A-LS6O096\\J",
+        "type": "Керамогранит",
+        "size": "28.3x24.6",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00010808",
+        "article": "WS6O526",
+        "type": "Мозаика",
+        "size": "30х30",
+        "brand": "Cersanit (Церсанит)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "тип"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-401658",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/ls6o526_lofthouse_seryy_svetlyy_mozaika_28_3_24_6_cersanit/",
+      "opt": {
+        "article": "A-LS4O096\\J",
+        "type": "Керамогранит",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-400614",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/610015000620_empire_calacatta_diamond_lap_kg_60_60_atlas_concorde_/",
+      "opt": {
+        "article": "14977",
+        "type": "Керамогранит",
+        "size": "31,5 х 63,0 см",
+        "brand": "Azori"
+      },
+      "supplier": {
+        "code": "УТ-00005487",
+        "article": "610015000620",
+        "type": "Керамогранит",
+        "size": "60x60",
+        "brand": "Atlas Concorde (ликвидация)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-403313",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/a17431_silvia_silviya_belyy_polirovannyy_rektifikat_keramogranit_60_120_cersanit/",
+      "opt": {
+        "article": "15989",
+        "type": "Керамогранит",
+        "size": "21.8x89.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00016661",
+        "article": "A17431",
+        "type": "Керамогранит",
+        "size": "60х120",
+        "brand": "Cersanit (Церсанит)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-400194",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/keramogranit_/svetlo_seryy_matovyy_kdl01c02m_sol_perets_keramogranit_klassicheskiy_600_600_9_kvadro_dekor/",
+      "opt": {
+        "article": "A-LS4O526\\J",
+        "type": "Вставка",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-400203",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/5280_kaleydoskop_goluboy_svetlyy/",
+      "opt": {
+        "article": "5280",
+        "type": "Керамогранит",
+        "size": "20x20",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "УТ-00001667",
+        "article": "5280",
+        "type": "Керамическая плитка",
+        "size": "20x20",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "тип"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-400854",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/1297h_3f_9_8_9_8_/",
+      "opt": {
+        "article": "1297h_3f_9_8_9_8_",
+        "type": "Вставка",
+        "size": "9,8x9,8",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "УТ-00001578",
+        "article": "1297H\\3F",
+        "type": "Декор",
+        "size": "не надо",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU"
+      ],
+      "confidence": "частичная"
+    },
+    {
+      "id": "lincer-401570",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/hag451_hammam_mnogotsvetnyy_relef_d_sten_20_44_cersanit/",
+      "opt": {
+        "article": "16300",
+        "type": "Керамогранит",
+        "size": "29.7x59.8",
+        "brand": "Cersanit"
+      },
+      "supplier": {
+        "code": "УТ-00017777",
+        "article": "HAG451",
+        "type": "Керамическая плитка",
+        "size": "20х44",
+        "brand": "Cersanit (Церсанит)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "тип"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-402850",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/dd200320r_pro_stoun_svetlo_seryy_obreznoy_keramogranit_30x60_kerama_marazzi/",
+      "opt": {
+        "article": "010405001408",
+        "type": "Керамогранит",
+        "size": "300x300",
+        "brand": "Gracia Ceramica"
+      },
+      "supplier": {
+        "code": "УТ-00013369",
+        "article": "DD200320R",
+        "type": "Керамогранит",
+        "size": "30x60",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "формат",
+        "бренд"
+      ],
+      "confidence": "высокая идентичность"
+    },
+    {
+      "id": "lincer-403478",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/dekor_chipset_motivo_seryy_svetlyy_glyantsevyy_25x40x0_8/",
+      "opt": {
+        "article": "Д-96-002",
+        "type": "Вставка",
+        "size": "25x40",
+        "brand": "Keramark"
+      },
+      "supplier": null,
+      "observedIdentityDiff": [],
+      "confidence": "не подтверждена"
+    },
+    {
+      "id": "lincer-404888",
+      "flow": "LIN",
+      "reference": "https://lincer.ru/catalog/plitka/7083_t_gorodskie_tsvety_seryy_d_sten_20_50_kerama_maratstsi/",
+      "opt": {
+        "article": "7083_t_gorodskie_tsvety_seryy_d_sten_20_50_kerama_maratstsi",
+        "type": "Керамогранит",
+        "size": "20x50",
+        "brand": "Kerama Marazzi"
+      },
+      "supplier": {
+        "code": "00016503",
+        "article": "7083T",
+        "type": "Керамическая плитка",
+        "size": "20x50",
+        "brand": "Kerama Marazzi (Керама Марацци)",
+        "sourceObservedAge": "today",
+        "dataAsOf": null
+      },
+      "observedIdentityDiff": [
+        "SKU",
+        "тип"
+      ],
+      "confidence": "высокая идентичность"
+    }
+  ]
+}
