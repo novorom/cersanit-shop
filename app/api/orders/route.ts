@@ -17,11 +17,11 @@ export async function POST(request: NextRequest) {
   const name = typeof body?.name === 'string' ? body.name.trim() : ''
   const contactValue = typeof body?.contactValue === 'string' ? body.contactValue.trim() : ''
   const contactLabels = { phone: 'Телефон', telegram: 'Telegram', email: 'Email' }
-  const method = body?.contactMethod as keyof typeof contactLabels
+  const method: unknown = body?.contactMethod
   const items: unknown = body?.items
 
   if (!Array.isArray(items) || !items.length || !items.every(isOrderItem)
-    || !name || !contactValue || !Object.hasOwn(contactLabels, method)
+    || !name || !contactValue || (method !== 'phone' && method !== 'telegram' && method !== 'email')
     || typeof body.total !== 'number' || !Number.isFinite(body.total) || body.total < 0) {
     return NextResponse.json({ error: 'Проверьте товары и контактные данные', requestId }, { status: 400 })
   }
