@@ -1,41 +1,26 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ChevronRight, Download, FileText, Shield, Cpu, BookOpen } from "lucide-react"
+import { ChevronRight, Download, FileText, Shield, BookOpen } from "lucide-react"
 const SITE_URL = "https://www.opt-plitki-spb.ru"
 export const metadata: Metadata = {
-  title: "Документы и сертификаты Lincer — скачать бесплатно | Керамогранит Опт",
-  description: "Бесплатные материалы Lincer: сертификаты качества, инструкции по укладке, программа 3D-визуализации Ceramic 3D Web. Официальный дилер в Санкт-Петербурге.",
+  title: "Документы, сертификаты и инструкции по укладке",
+  description: "Как запросить документы на плитку и керамогранит. Инструкции по укладке и ссылки на каталог.",
   alternates: { canonical: `${SITE_URL}/downloads` },
-  openGraph: { title: "Документы и сертификаты Lincer", url: `${SITE_URL}/downloads`, siteName: "Керамогранит Опт", locale: "ru_RU", type: "website" },
+  openGraph: { title: "Документы и сертификаты", url: `${SITE_URL}/downloads`, siteName: "Керамогранит Опт", locale: "ru_RU", type: "website" },
 }
 const sections = [
   {
     icon: Shield,
     title: "Сертификаты качества",
-    desc: "Вся продукция Lincer имеет требуемые законодательством РФ гигиенические сертификаты и знаки соответствия. Подробнее о сертификатах читайте в нашей статье.",
+    desc: "Нужен сертификат или декларация на конкретный товар? Сообщите менеджеру артикул и производителя.",
     items: [
-      { name: "Политика по охране окружающей среды", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/fc5/ymfqf50ug6xc08fipph8kfvb6arciwzi/Politika-po-okhrane-okruzhayushchey-sredy.pdf", ext: true },
-      { name: "Политика по охране труда", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/4a5/w50cl4imlfbfok0o7fuds6ljtt3e9uqb/Politika-po-okhrane-truda.pdf", ext: true },
-      { name: "Пожарный сертификат — Керамогранит ККЗ", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/55d/u9g550uwsv8mh7zvoelj95l867bqud4i/Pozh.sert.-Keramogranit-KKZ.pdf", ext: true },
-      { name: "Пожарный сертификат — Керамогранит ФКЗ", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/9db/cu9o51a6ah2rrxzl79rsdyavt1o9pyks/Pozh.sert.-Keramogranit-FKZ.pdf", ext: true },
-      { name: "Пожарный сертификат — Облицовка ФКЗ", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/949/mvj32awpbq52j6dfox9bb0f0qtm5ok98/Pozh.sert.-Oblitsovka-FKZ.pdf", ext: true },
-      { name: "Сертификат соответствия — Керамогранит ККЗ 2023", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/1be/h7dkgc1otu66a3rhcmni5w4l8ojjgapi/Sertifikat-Keramogranit-KKZ-2023.pdf", ext: true },
-      { name: "Сертификат соответствия — Керамогранит ФКЗ 2023", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/7b6/ip785bdtrkkuba3xllnwoxfmsetdb3t2/Sertifikat-Keramogranit-FKZ-2023.pdf", ext: true },
-      { name: "Сертификат соответствия — Облицовка ФКЗ", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/14c/bk292o6u61veafwimquebqyrwow24x2v/Sertifikat-Oblitsovka-FKZ.pdf", ext: true },
-    ],
-  },
-  {
-    icon: Cpu,
-    title: "Программы для 3D-визуализации",
-    desc: "Создайте дизайн своей ванной или кухни с плиткой Lincer до начала ремонта — бесплатно.",
-    items: [
-      { name: "Ceramic 3D Web — программа для создания 3D-интерьеров с плиткой Lincer", format: "EXE", url: "https://www.opt-plitki-spb.ru/upload/files/ceramic3d_SetupRus.exe", ext: true, highlight: true },
+      { name: "Запросить документ на товар", format: "Контакты", url: "/contacts", ext: false, highlight: true },
     ],
   },
   {
     icon: BookOpen,
     title: "Инструкции по укладке",
-    desc: "Официальные инструкции Lincer для профессионалов и самостоятельной укладки.",
+    desc: "Материалы по укладке плитки и керамогранита.",
     items: [
       { name: "Инструкция по укладке керамогранита", format: "Статья", url: "/blog/kak-ukladyvat-plitku", ext: false },
       { name: "Инструкция по укладке керамической мозаики на сетке", format: "Статья", url: "/blog/kak-ukladyvat-mozaiku", ext: false },
@@ -49,7 +34,6 @@ const sections = [
     items: [
       { name: "Онлайн-каталог: проверьте наличие в карточке товара", format: "Онлайн", url: "/catalog", ext: false, highlight: true },
       { name: "Каталог коллекций Lincer с описаниями", format: "Онлайн", url: "/collections", ext: false },
-      { name: "Каталог Lincer 2024–2025 (PDF)", format: "PDF", url: "https://www.opt-plitki-spb.ru/upload/iblock/66f/s1vcj280vz582d3zfif1takjhbrwaa35/Lincer_2d_2024_2025_light.pdf", ext: true },
     ],
   },
 ]
@@ -67,8 +51,8 @@ export default function DownloadsPage() {
       </div>
       <section className="bg-primary text-primary-foreground py-12">
         <div className="mx-auto max-w-7xl px-4">
-          <h1 className="text-3xl lg:text-4xl font-bold mb-3">Документы, сертификаты и программы</h1>
-          <p className="text-primary-foreground/80 text-lg max-w-2xl">Официальные материалы Lincer: сертификаты качества, инструкции по укладке и бесплатные программы для 3D-визуализации интерьера.</p>
+          <h1 className="text-3xl lg:text-4xl font-bold mb-3">Документы, сертификаты и инструкции</h1>
+          <p className="text-primary-foreground/80 text-lg max-w-2xl">Как запросить документы на товар, где посмотреть каталог и прочитать инструкции по укладке.</p>
         </div>
       </section>
       <div className="mx-auto max-w-4xl px-4 py-12 lg:py-16">
@@ -101,16 +85,6 @@ export default function DownloadsPage() {
               </div>
             </div>
           ))}
-        </div>
-        <div className="mt-12 bg-muted/50 rounded-2xl p-6">
-          <h3 className="font-bold text-foreground mb-2">О программе Ceramic 3D Web</h3>
-          <p className="text-foreground/70 text-sm leading-relaxed mb-4">
-            Ceramic 3D Web — бесплатная программа Lincer для создания 3D-проектов интерьера с реальными коллекциями плитки. Интуитивно понятный интерфейс: подходит не только дизайнерам, но и обычным покупателям.
-            Ассортимент обновляется автоматически при появлении новых коллекций. Программа позволяет смоделировать ванную или кухню за несколько минут и сразу понять, как будет смотреться та или иная плитка.
-          </p>
-          <p className="text-foreground/70 text-sm leading-relaxed">
-            После загрузки программы вы сможете создавать 3D-проекты интерьера. Доступность коллекций в программе зависит от её каталога и версии.
-          </p>
         </div>
         <div className="mt-8 text-center">
           <p className="text-muted-foreground mb-4">Не нашли нужный документ? Свяжитесь с нами</p>
