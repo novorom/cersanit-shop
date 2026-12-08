@@ -50,6 +50,17 @@ const TOP_COLLECTIONS = [
   { id: 12, name: "Camelot", slug: "camelot" }
 ]
 
+// Local WebP copies of verified photos from the matching Lincer collection or SKU page.
+const HOME_COLLECTION_PHOTOS: Partial<Record<number, string>> = {
+  1: "/images/home-collections/scarlett.webp",
+  12: "/images/home-collections/camelot.webp",
+  10: "/images/home-collections/leyla.webp",
+  2: "/images/home-collections/ml4a093.webp",
+  4: "/images/home-collections/fs4r452.webp",
+  3: "/images/home-collections/km6060g0432r.webp",
+  5: "/images/home-collections/sg701590r.webp",
+}
+
 export function HomeContent() {
   const { products } = useProducts()
   const popularProducts = products.filter((p) => p.is_bestseller).slice(0, 8)
@@ -205,10 +216,16 @@ export function HomeContent() {
                 href={`/collections/${collection.slug}`}
                 className="group snap-start w-44 shrink-0 flex flex-col rounded-xl border border-border overflow-hidden bg-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:w-56 lg:w-64"
               >
-                {/* Legacy collection photos were removed with the old site. Use a
-                    deliberate illustration instead of depicting an unrelated product. */}
                 <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-muted/40">
-                  <div
+                  {HOME_COLLECTION_PHOTOS[collection.id] ? (
+                    <Image
+                      src={HOME_COLLECTION_PHOTOS[collection.id]!}
+                      alt=""
+                      fill
+                      sizes="(max-width: 639px) 176px, (max-width: 1023px) 224px, 256px"
+                      className="object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                  ) : <div
                     aria-hidden="true"
                     className="grid -rotate-12 grid-cols-3 gap-1 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
                   >
@@ -218,7 +235,7 @@ export function HomeContent() {
                         className={`size-6 rounded-[3px] sm:size-8 ${(tile + collection.id) % 3 === 0 ? "bg-primary/35" : "bg-primary/15"}`}
                       />
                     ))}
-                  </div>
+                  </div>}
                 </div>
                 <div className="flex items-center justify-between gap-2 p-4">
                   <h3 className="break-words font-semibold text-foreground group-hover:text-primary">
