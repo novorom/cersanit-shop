@@ -1,8 +1,9 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ChevronRight, Phone } from "lucide-react"
+import { ChevronRight, MessageCircle, Phone } from "lucide-react"
 import { products } from "@/lib/products-data"
 import { ProductCard } from "@/components/product-card"
+import { whatsappHref } from "@/lib/order-contact"
 
 const SITE_URL = "https://www.opt-plitki-spb.ru"
 const PHONE = "+7 (905) 205-09-00"
@@ -86,7 +87,7 @@ export default function PlitkaBelay() {
           </h1>
           <p className="mt-4 text-primary-foreground/80 text-lg leading-relaxed max-w-3xl">
             Классика никогда не выходит из моды. Calacatta, Tiffany, Silvia —
-            {whiteProducts.length} позиций в наличии на складе в Янино.
+            белая плитка из каталога. Наличие и сроки поставки уточняйте перед заказом.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="#products" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-background text-foreground font-medium text-sm hover:bg-background/90 transition-colors">
@@ -94,6 +95,9 @@ export default function PlitkaBelay() {
             </Link>
             <a href={`tel:${PHONE_RAW}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary-foreground/30 text-primary-foreground font-medium text-sm hover:bg-primary-foreground/10 transition-colors">
               <Phone className="h-4 w-4" /> {PHONE}
+            </a>
+            <a href={whatsappHref("Здравствуйте! Помогите, пожалуйста, подобрать белую плитку и уточнить наличие.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-primary-foreground/30 text-primary-foreground font-medium text-sm hover:bg-primary-foreground/10 transition-colors">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" /> Написать в WhatsApp
             </a>
           </div>
         </div>
