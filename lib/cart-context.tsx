@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react'
+import { roundOrderQuantity } from '@/lib/order-contact'
 
 export interface CartItem {
   id: string
@@ -51,8 +52,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     // Round quantity to nearest box size if provided
     let finalQuantity = newItem.quantity
     if (newItem.boxSize && newItem.boxSize > 0) {
-      const boxes = Math.ceil(newItem.quantity / newItem.boxSize)
-      finalQuantity = Number((boxes * newItem.boxSize).toFixed(2))
+      finalQuantity = roundOrderQuantity(newItem.quantity, newItem.boxSize)
     }
 
     setItems((prevItems) => {
@@ -60,7 +60,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (existingItem) {
         return prevItems.map((item) =>
           item.id === newItem.id
-            ? { ...item, quantity: Number((item.quantity + finalQuantity).toFixed(2)) }
+            ? { ...newItem, quantity: Number((item.quantity + finalQuantity).toFixed(4)) }
             : item
         )
       }
@@ -82,8 +82,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         if (item.id === id) {
           let finalQuantity = quantity
           if (item.boxSize && item.boxSize > 0) {
-            const boxes = Math.ceil(quantity / item.boxSize)
-            finalQuantity = Number((boxes * item.boxSize).toFixed(2))
+            finalQuantity = roundOrderQuantity(quantity, item.boxSize)
           }
           return { ...item, quantity: finalQuantity }
         }

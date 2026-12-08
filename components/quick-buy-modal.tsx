@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { SALES_PHONE } from '@/lib/order-contact'
 import { X, Phone, MessageCircle, Loader2, CheckCircle } from 'lucide-react'
 
 interface QuickBuyModalProps {
@@ -9,6 +10,9 @@ interface QuickBuyModalProps {
   productName: string
   productPrice: number
   productSku: string
+  quantity: number
+  unit: string
+  whatsappUrl: string
 }
 
 export function QuickBuyModal({
@@ -17,6 +21,9 @@ export function QuickBuyModal({
   productName,
   productPrice,
   productSku,
+  quantity,
+  unit,
+  whatsappUrl,
 }: QuickBuyModalProps) {
   const [contactMethod, setContactMethod] = useState<'phone' | 'telegram'>('phone')
   const [contactValue, setContactValue] = useState('')
@@ -24,12 +31,14 @@ export function QuickBuyModal({
   const [isLoading, setIsLoading] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const [error, setError] = useState('')
+  const [sendFailed, setSendFailed] = useState(false)
 
   if (!isOpen) return null
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
+    setSendFailed(false)
 
     if (!name.trim()) {
       setError('Введите ваше имя')
@@ -53,8 +62,8 @@ export function QuickBuyModal({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          items: [{ id: productSku, name: productName, price: productPrice, quantity: 1 }],
-          total: productPrice,
+          items: [{ id: productSku, name: productName, price: productPrice, quantity }],
+          total: productPrice * quantity,
           contactMethod,
           contactValue: contactValue.trim(),
           name: name.trim(),
@@ -64,7 +73,8 @@ export function QuickBuyModal({
       if (!res.ok) throw new Error('Ошибка отправки')
       setIsSuccess(true)
     } catch {
-      setError('Не удалось отправить заявку. Попробуйте ещё раз.')
+      setError('Не удалось отправить заявку. Можно написать нам или позвонить.')
+      setSendFailed(true)
     } finally {
       setIsLoading(false)
     }
@@ -74,6 +84,7 @@ export function QuickBuyModal({
     setContactValue('')
     setName('')
     setError('')
+    setSendFailed(false)
     setIsSuccess(false)
     setContactMethod('phone')
     onClose()
@@ -116,7 +127,7 @@ export function QuickBuyModal({
           <>
             <h2 className="text-lg font-bold text-foreground mb-1">Купить в 1 клик</h2>
             <p className="text-sm text-muted-foreground mb-4 leading-snug">
-              {productName}
+              {productName} · {quantity.toLocaleString('ru-RU')} {unit}
             </p>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-3">
@@ -167,7 +178,14 @@ export function QuickBuyModal({
               />
 
               {error && (
-                <p className="text-xs text-destructive">{error}</p>
+                <p role="alert" className="text-xs text-destructive">{error}</p>
+              )}
+
+              {sendFailed && (
+                <div className="flex flex-wrap gap-3 text-sm text-primary">
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">Написать в WhatsApp</a>
+                  <a href={`tel:${SALES_PHONE}`} className="underline">Позвонить</a>
+                </div>
               )}
 
               <button

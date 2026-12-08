@@ -13,6 +13,7 @@ import {
   Minus,
   Plus,
   MapPin,
+  MessageCircle,
 } from "lucide-react"
 import { ProductGallery } from "@/components/product-gallery"
 import { ProductSpecIcons } from "@/components/product-spec-icons"
@@ -21,6 +22,7 @@ import { ProductCard } from "@/components/product-card"
 import { useCart } from "@/lib/cart-context"
 import { useProducts } from "@/lib/products-context"
 import { QuickBuyModal } from "@/components/quick-buy-modal"
+import { roundOrderQuantity, whatsappHref } from "@/lib/order-contact"
 
 // Релевантные статьи блога для разных типов плитки
 const BLOG_LINKS_BY_TYPE: Record<string, Array<{slug: string, title: string, desc: string}>> = {
@@ -90,8 +92,13 @@ export function ProductPageClient({ slug }: { slug: string }) {
     window.scrollTo({ top: 0, behavior: "instant" })
   }, [slug])
   const isPiece = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type)
-  const initialQty = isPiece ? 1 : (product.sqm_per_box || product.pieces_per_box || 1)
+  const sqmPerBox = (product.sqm_per_box ?? 0) > 0 ? product.sqm_per_box! : 0
+  const step = isPiece ? 1 : (sqmPerBox || 0.01)
+  const initialQty = isPiece ? 1 : (sqmPerBox || 1)
   const [quantity, setQuantity] = useState(initialQty)
+  const orderQuantity = roundOrderQuantity(quantity, step)
+  const orderUnit = isPiece ? "шт." : "м²"
+  const whatsappUrl = whatsappHref(`Здравствуйте! Уточните, пожалуйста, цену и наличие: ${product.name}, артикул ${product.sku || product.id}. Нужно ${orderQuantity} ${orderUnit}.`)
 
   // Сброс при смене товара
   useEffect(() => {
@@ -119,22 +126,21 @@ export function ProductPageClient({ slug }: { slug: string }) {
   }, [products, product])
 
   const handleAddToCart = () => {
-    const isPieceValue = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type)
     addItem({
       id: product.id,
       name: product.name,
       price: product.price_retail,
-      quantity,
+      quantity: orderQuantity,
       image: product.main_image || product.images?.[0],
-      boxSize: isPieceValue ? 1 : (product.sqm_per_box || product.pieces_per_box || 1),
-      unit: isPieceValue ? "шт." : "м²",
+      boxSize: !isPiece && sqmPerBox > 0 ? sqmPerBox : undefined,
+      unit: orderUnit,
     })
     router.push("/cart")
   }
 
   const totalStock = (product.stock_yanino ?? 0) + (product.stock_factory ?? 0)
-  const hasDiscount = product.price_official && product.price_official > product.price_retail
-  const priceUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type) ? "₽/шт" : "₽/м²"
+  const hasDiscount = product.price_retail > 0 && product.price_official && product.price_official > product.price_retail
+  const priceUnit = isPiece ? "₽/шт" : "₽/м²"
 
   const tabs: { id: TabId; label: string }[] = [
     { id: "description", label: "Описание" },
@@ -294,8 +300,7 @@ export function ProductPageClient({ slug }: { slug: string }) {
                   <div className="flex items-center border border-border rounded-xl overflow-hidden bg-background h-12">
                     <button
                       onClick={() => {
-                        const step = isPiece ? 1 : (product.sqm_per_box || product.pieces_per_box || 1)
-                        setQuantity(Math.max(step, Number((quantity - step).toFixed(2))))
+                        setQuantity(Math.max(step, Number((orderQuantity - step).toFixed(4))))
                       }}
                       className="h-full w-12 flex items-center justify-center hover:bg-accent transition-colors border-r border-border"
                       aria-label="Уменьшить количество"
@@ -304,21 +309,18 @@ export function ProductPageClient({ slug }: { slug: string }) {
                     </button>
                     <input
                       type="number"
-                      step={isPiece ? 1 : (product.sqm_per_box || product.pieces_per_box || 1)}
-                      min={isPiece ? 1 : (product.sqm_per_box || product.pieces_per_box || 1)}
+                      step={step}
+                      min={step}
                       value={quantity}
                       onChange={(e) => setQuantity(Number(e.target.value))}
                       onBlur={() => {
-                        const step = isPiece ? 1 : (product.sqm_per_box || product.pieces_per_box || 1)
-                        const boxes = Math.ceil(quantity / step)
-                        setQuantity(Number((boxes * step).toFixed(2)))
+                        setQuantity(orderQuantity)
                       }}
                       className="w-20 text-center text-sm font-bold bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       onClick={() => {
-                        const step = isPiece ? 1 : (product.sqm_per_box || product.pieces_per_box || 1)
-                        setQuantity(Number((quantity + step).toFixed(2)))
+                        setQuantity(Number((orderQuantity + step).toFixed(4)))
                       }}
                       className="h-full w-12 flex items-center justify-center hover:bg-accent transition-colors border-l border-border"
                       aria-label="Увеличить количество"
@@ -340,7 +342,7 @@ export function ProductPageClient({ slug }: { slug: string }) {
                     В корзину{" "}
                     <span className="font-bold border-l border-primary-foreground/30 pl-2 ml-1">
                       {product.price_retail > 0
-                        ? `${(product.price_retail * quantity).toLocaleString("ru-RU")} ₽`
+                        ? `${(product.price_retail * orderQuantity).toLocaleString("ru-RU")} ₽`
                         : "Цена по запросу"}
                     </span>
                   </button>
@@ -364,12 +366,12 @@ export function ProductPageClient({ slug }: { slug: string }) {
               </div>
 
               {/* Расчет коробок */}
-              {!isPiece && (product.sqm_per_box || product.pieces_per_box) && (
+              {!isPiece && sqmPerBox > 0 && (
                 <div className="flex items-center gap-4 px-4 py-3 rounded-xl bg-orange-50 border border-orange-100 text-[13px]">
                   <div className="flex items-center gap-2 text-orange-800">
                     <Package className="h-4 w-4 shrink-0" />
                     <span className="font-medium">
-                      {Math.ceil(quantity / (product.sqm_per_box || product.pieces_per_box || 1))} кор.
+                      {Math.round(orderQuantity / sqmPerBox)} кор.
                     </span>
                   </div>
                   <div className="h-4 w-px bg-orange-200" />
@@ -387,6 +389,10 @@ export function ProductPageClient({ slug }: { slug: string }) {
             >
               Купить в 1 клик
             </button>
+
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-700 text-emerald-700 font-medium text-sm hover:bg-emerald-50 transition-colors">
+              <MessageCircle className="h-4 w-4" aria-hidden="true" /> Уточнить в WhatsApp
+            </a>
 
             {/* ── ИКОНКИ ХАРАКТЕРИСТИК ── */}
             <ProductSpecIcons
@@ -468,9 +474,9 @@ export function ProductPageClient({ slug }: { slug: string }) {
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {`${product.name} из коллекции ${product.collection} доступна к заказу в нашем магазине в Санкт-Петербурге. `}
-                    {totalStock > 0
-                      ? `В наличии на складе Янино${(product.stock_yanino ?? 0) > 0 ? ` — ${product.stock_yanino} м²` : ""}. Самовывоз бесплатно, доставка по согласованию. `
-                      : `Доступно под заказ с завода ${product.brand || 'производителя'}. `}
+                    {(product.stock_yanino ?? 0) > 0
+                      ? "В наличии на складе в Янино. Самовывоз бесплатно, доставка по согласованию. "
+                      : "Наличие и срок поставки уточняйте перед заказом. "}
                     {"Бесплатный расчёт необходимого количества плитки. Оплата наличным и безналичным расчётом. Для юридических лиц — работа по счёту с НДС."}
                   </p>
                 </div>
@@ -601,6 +607,9 @@ export function ProductPageClient({ slug }: { slug: string }) {
         onClose={() => setIsQuickBuyOpen(false)}
         productName={product.name}
         productPrice={product.price_retail}
+        quantity={orderQuantity}
+        unit={orderUnit}
+        whatsappUrl={whatsappUrl}
         productSku={product.sku || product.id}
       />
     </>

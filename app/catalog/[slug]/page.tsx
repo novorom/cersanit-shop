@@ -31,7 +31,7 @@ export async function generateMetadata({
     return { title: "Товар не найден | Керамогранит Опт", robots: { index: false, follow: true } }
   }
 
-  const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка"].includes(product.product_type ?? "")
+  const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type ?? "")
   const priceUnit = isUnit ? "₽/шт" : "₽/м²"
   const hasPrice = product.price_retail > 0
   const priceText = hasPrice
@@ -85,7 +85,7 @@ export default async function ProductPage({
     notFound()
   }
 
-  const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка"].includes(product.product_type ?? "")
+  const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type ?? "")
   const priceUnit = isUnit ? "₽/шт" : "₽/м²"
   const collectionSeo = product.collection ? getCollectionSeo(product.collection) : null
   const collectionSlug = product.collection
@@ -212,7 +212,7 @@ export default async function ProductPage({
               <p>{collectionSeo.application}</p>
               <p>
                 Купить <strong>{product.name}</strong> в Санкт-Петербурге с доставкой на склад Янино.
-                Цена {product.price_retail} {priceUnit}.
+                {product.price_retail > 0 ? `Цена ${product.price_retail} ${priceUnit}.` : "Цена по запросу."}
                 {product.surface ? ` Поверхность: ${product.surface}.` : ""}
                 {product.wear_class ? ` Класс износостойкости: ${product.wear_class}.` : ""}
                 {product.slip_class ? ` Класс скользкости: ${product.slip_class}.` : ""}
@@ -244,9 +244,9 @@ export default async function ProductPage({
               {product.format ? ` Формат ${product.format} см.` : ""}
               {product.surface ? ` Поверхность ${product.surface.toLowerCase()}.` : ""}
               {product.color ? ` Цвет: ${product.color}.` : ""}
-              {" "}Сертифицирована в России. В наличии на складе в Янино-1 (СПб).
+              {" "}Сертифицирована в России. {(product.stock_yanino ?? 0) > 0 ? "В наличии на складе в Янино-1 (СПб)." : "Наличие и срок поставки уточняйте перед заказом."}
               Самовывоз бесплатный. Доставка по Санкт-Петербургу и Ленинградской области
-              от 1 рабочего дня. Цена {product.price_retail} {priceUnit}. Артикул: {product.sku}.
+              от 1 рабочего дня. {product.price_retail > 0 ? `Цена ${product.price_retail} ${priceUnit}.` : "Цена по запросу."} Артикул: {product.sku}.
             </p>
           </div>
         </section>
