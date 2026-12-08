@@ -10,12 +10,12 @@ const PHONE = "+7 (905) 205-09-00"
 const PHONE_RAW = "+79052050900"
 
 export const metadata: Metadata = {
-  title: "Белая плитка купить в Санкт-Петербурге | Керамогранит Опт",
-  description: "Белая плитка и керамогранит в СПб — товары представлены в каталоге. Calacatta, Tiffany, Silvia — склад Янино, доставка по СПб по согласованию. Цены от 780 ₽/м².",
+  title: "Белая плитка и керамогранит в Санкт-Петербурге",
+  description: "Белая плитка для пола и стен в СПб: Calacatta, Tiffany, Silvia. Смотрите фото и размеры в каталоге, уточняйте цену, наличие и доставку.",
   alternates: { canonical: `${SITE_URL}/plitka-belaya-spb` },
   openGraph: {
     title: "Белая плитка в Санкт-Петербурге",
-    description: "Белая плитка — Calacatta, Tiffany, Silvia. Склад в Янино, доставка по СПб по согласованию.",
+    description: "Белая плитка — Calacatta, Tiffany, Silvia. Уточняйте цену, наличие и доставку по СПб.",
     url: `${SITE_URL}/plitka-belaya-spb`,
     siteName: "Керамогранит Опт",
     locale: "ru_RU",
@@ -42,7 +42,7 @@ const faq = [
   },
   {
     question: "Есть ли белая плитка в наличии?",
-    answer: "Да, более 30 позиций белой плитки и керамогранита на складе в Янино. Самовывоз в день оплаты, срок и стоимость доставки рассчитываются по адресу и объёму заказа.",
+    answer: "Остатки отдельных позиций указаны в карточках. Подтвердите наличие и возможность самовывоза перед поездкой. Доставку рассчитываем по адресу и объёму заказа.",
   },
 ]
 
@@ -106,7 +106,7 @@ export default function PlitkaBelay() {
       <section id="products" className="py-12 lg:py-16">
         <div className="mx-auto max-w-7xl px-4">
           <h2 className="text-2xl lg:text-3xl font-bold text-foreground mb-2">Белая плитка — {whiteProducts.length} позиций</h2>
-          <p className="text-muted-foreground mb-8">Все товары в наличии на складе Янино</p>
+          <p className="text-muted-foreground mb-8">Цены и остатки конкретных товаров смотрите в карточках.</p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
             {whiteProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} priority={index < 4} />
@@ -138,7 +138,7 @@ export default function PlitkaBelay() {
           <div>
             <h2 className="text-xl lg:text-2xl font-bold text-foreground mb-4">Купить белую плитку в Санкт-Петербурге</h2>
             <p className="text-foreground/80 leading-relaxed">
-              Весь ассортимент белой плитки в наличии на складе в Янино-1.
+              Наличие нужной плитки и условия самовывоза из Янино-1 уточняйте перед поездкой.
               Самовывоз бесплатный. Срок и стоимость доставки рассчитываются по адресу и объёму заказа.
               Мы — мультибрендовый гипермаркет, все товары с сертификатами качества.
             </p>
