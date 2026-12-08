@@ -1,7 +1,9 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { ChevronLeft, ChevronRight, Play } from "lucide-react"
+import { ProductPhoto } from "@/components/product-photo"
+import { normalizeProductImages } from "@/lib/product-image-sources"
 
 interface ProductGalleryProps {
   images?: string[]
@@ -15,45 +17,16 @@ function getYtId(embedUrl: string): string {
 }
 
 
-function optimizeImage(url: string | undefined | null, width = 900): string {
-  if (!url || typeof url !== "string" || url.startsWith("/")) return url ?? ""
-  const clean = url.replace("https://", "").replace("http://", "")
-  return `https://images.weserv.nl/?url=${clean}&w=${width}&output=webp&q=80&il`
-}
-
 export function ProductGallery({ images = [], videoUrl, name }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [showVideo, setShowVideo] = useState(false)
 
-  // Исправляем legacy images — некоторые могут быть строкой через ";"
-  const normalizedImages = images.flatMap((img) =>
-    img.includes(";") ? img.split(";").map((s) => s.trim()).filter(Boolean) : [img]
-  ).filter(Boolean)
-
-  const galleryImages = normalizedImages.length > 0
-    ? normalizedImages
-    : ["/images/tiles/placeholder.jpg"]
-
-  const total = galleryImages.length + (videoUrl ? 1 : 0)
+  const galleryImages = normalizeProductImages(images)
+  const total = Math.max(1, galleryImages.length + (videoUrl ? 1 : 0))
   const isVideo = videoUrl && activeIndex === galleryImages.length
 
   const prev = () => { setShowVideo(false); setActiveIndex((activeIndex - 1 + total) % total) }
   const next = () => { setShowVideo(false); setActiveIndex((activeIndex + 1) % total) }
-
-  // Preload первой картинки — браузер начнёт загрузку сразу
-  useEffect(() => {
-    if (galleryImages[0] && galleryImages[0].startsWith("http")) {
-      const clean = galleryImages[0].replace("https://", "").replace("http://", "")
-      const preloadUrl = `https://images.weserv.nl/?url=${clean}&w=900&output=webp&q=80&il`
-      const link = document.createElement("link")
-      link.rel = "preload"
-      link.as = "image"
-      link.href = preloadUrl
-      document.head.appendChild(link)
-      return () => { document.head.removeChild(link) }
-    }
-  }, [galleryImages[0]])
-
 
   return (
     <div className="flex flex-col gap-3">
@@ -90,13 +63,13 @@ export function ProductGallery({ images = [], videoUrl, name }: ProductGalleryPr
             </button>
           )
         ) : (
-          <img
-            src={optimizeImage(galleryImages[activeIndex], 900)}
+          <ProductPhoto
+            sources={[galleryImages[activeIndex]]}
+            sourceWidth={900}
             alt={`${name} — фото ${activeIndex + 1}`}
             className="w-full h-full object-contain p-4"
             loading={activeIndex === 0 ? "eager" : "lazy"}
             fetchPriority={activeIndex === 0 ? "high" : "auto"}
-            decoding="async"
           />
         )}
 
@@ -142,8 +115,10 @@ export function ProductGallery({ images = [], videoUrl, name }: ProductGalleryPr
               }`}
               aria-label={`Фото ${i + 1}`}
             >
-              <img
-                src={optimizeImage(img, 120)}
+              <ProductPhoto
+                sources={[img]}
+                sourceWidth={120}
+                compact
                 alt={`${name} — миниатюра ${i + 1}`}
                 className="w-full h-full object-contain p-1"
                 loading="lazy"
