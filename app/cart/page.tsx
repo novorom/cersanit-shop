@@ -206,7 +206,7 @@ export default function CartPage() {
               </div>
 
               <div className="flex justify-between mb-6">
-                <span className="font-semibold text-foreground">Итого:</span>
+                <span className="font-semibold text-foreground">Итого без доставки:</span>
                 <span className="text-xl font-bold text-primary">
                   {total.toLocaleString('ru-RU')} ₽
                 </span>
