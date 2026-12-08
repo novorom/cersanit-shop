@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Heart } from "lucide-react"
 import type { Product } from "@/lib/products-data"
+import { ProductPhoto } from "@/components/product-photo"
 
 interface ProductCardProps {
   product: Product
@@ -12,17 +13,8 @@ interface ProductCardProps {
 
 const PCS_TYPES = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"]
 
-// Прокси-CDN: бесплатный сервис, конвертирует в WebP, сжимает, кэширует
-function optimizeImage(url: string, width = 400): string {
-  if (!url || url.startsWith("/")) return url
-  // Убираем https:// для weserv.nl
-  const clean = url.replace(/^https?:\/\//, "")
-  return `https://images.weserv.nl/?url=${clean}&w=${width}&output=webp&q=75&il`
-}
-
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const [isFavorite, setIsFavorite] = useState(false)
-  const [imgError, setImgError] = useState(false)
 
   const yanino = product.stock_yanino ?? 0
   const factory = product.stock_factory ?? 0
@@ -31,9 +23,6 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const priceUnit = PCS_TYPES.includes(product.product_type) ? "₽/шт" : "₽/м²"
   const stockUnit = PCS_TYPES.includes(product.product_type) ? "шт" : "м²"
 
-  const rawSrc = product.main_image || (product.images && product.images[0]) || "/placeholder.jpg"
-  const imgSrc = imgError ? "/placeholder.jpg" : optimizeImage(rawSrc, 400)
-
   return (
     <Link
       href={`/catalog/${product.slug || product.id}`}
@@ -41,15 +30,15 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     >
       {/* Image */}
       <div className="relative aspect-square overflow-hidden bg-white">
-        <img
-          src={imgSrc}
+        <ProductPhoto
+          sources={[product.main_image, ...(product.images ?? [])].slice(0, 3)}
+          sourceWidth={400}
+          quality={75}
           alt={[product.name, product.color, product.format, "купить СПб"].filter(Boolean).join(" ")}
           className="w-full h-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
           loading={priority ? "eager" : "lazy"}
           width={400}
           height={400}
-          decoding="async"
-          onError={() => setImgError(true)}
         />
 
         {/* Badges */}
