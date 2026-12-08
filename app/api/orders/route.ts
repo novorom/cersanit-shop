@@ -1,95 +1,48 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { deliverLead } from '../../../lib/lead-delivery'
 
-interface OrderRequest {
-  items: Array<{
-    id: string
-    name: string
-    price: number
-    quantity: number
-  }>
-  total: number
-  contactMethod: 'phone' | 'telegram' | 'email'
-  contactValue: string
-  name: string
+type OrderItem = { name: string; price: number; quantity: number }
+
+function isOrderItem(item: unknown): item is OrderItem {
+  const value = item as Partial<OrderItem> | null
+  return typeof value?.name === 'string' && value.name.trim().length > 0
+    && typeof value.price === 'number' && Number.isFinite(value.price) && value.price >= 0
+    && typeof value.quantity === 'number' && Number.isFinite(value.quantity) && value.quantity > 0
+    && Number.isFinite(value.price * value.quantity)
 }
-
-async function sendTelegramMessage(message: string): Promise<void> {
-  const botToken = process.env.TELEGRAM_BOT_TOKEN
-  const chatId = process.env.TELEGRAM_CHAT_ID
-
-  if (!botToken || !chatId) {
-    console.error('Telegram credentials not configured')
-    throw new Error('Telegram not configured')
-  }
-
-  const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text: message,
-      parse_mode: 'HTML',
-    }),
-  })
-
-  if (!response.ok) {
-    throw new Error('Failed to send Telegram message')
-  }
-}
-
-
 
 export async function POST(request: NextRequest) {
-  try {
-    const body: OrderRequest = await request.json()
+  const requestId = crypto.randomUUID()
+  const body = await request.json().catch(() => null)
+  const name = typeof body?.name === 'string' ? body.name.trim() : ''
+  const contactValue = typeof body?.contactValue === 'string' ? body.contactValue.trim() : ''
+  const contactLabels = { phone: 'Телефон', telegram: 'Telegram', email: 'Email' }
+  const method = body?.contactMethod as keyof typeof contactLabels
+  const items: unknown = body?.items
 
-    if (!body.items || body.items.length === 0) {
-      return NextResponse.json({ error: 'Cart is empty' }, { status: 400 })
-    }
-
-    if (!body.name || !body.contactValue) {
-      return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
-    }
-
-    // Format order summary
-    const itemsList = body.items
-      .map((item) => `${item.name} x${item.quantity} - ${(item.price * item.quantity).toLocaleString('ru-RU')} ₽`)
-      .join('\n')
-
-
-    // Prepare message
-    const contactMethodLabel = 
-      body.contactMethod === 'phone' ? '📱 Телефон' : 
-      body.contactMethod === 'telegram' ? '💬 Telegram' : 
-      '📧 Email'
-
-    const orderMessage = `🛒 <b>НОВЫЙ ЗАКАЗ</b>
-
-👤 <b>Имя:</b> ${body.name}
-${contactMethodLabel}: <code>${body.contactValue}</code>
-
-<b>📦 ТОВАРЫ:</b>
-${itemsList}
-
-<b>💰 СУММА:</b>
-Подитог: <code>${body.total.toLocaleString('ru-RU')} ₽</code>
-Доставка: рассчитывается индивидуально
-<b>ИТОГО (без доставки): ${body.total.toLocaleString('ru-RU')} ₽</b>
-
-<i>Заказ поступил в ${new Date().toLocaleString('ru-RU')}</i>`
-
-    // Send to Telegram
-    await sendTelegramMessage(orderMessage)
-
-    return NextResponse.json({
-      success: true,
-      message: 'Заказ успешно отправлен',
-    })
-  } catch {
-    console.error('Order processing error')
-    return NextResponse.json(
-      { error: 'Ошибка при обработке заказа' },
-      { status: 500 }
-    )
+  if (!Array.isArray(items) || !items.length || !items.every(isOrderItem)
+    || !name || !contactValue || !Object.hasOwn(contactLabels, method)
+    || typeof body.total !== 'number' || !Number.isFinite(body.total) || body.total < 0) {
+    return NextResponse.json({ error: 'Проверьте товары и контактные данные', requestId }, { status: 400 })
   }
+
+  const itemsList = items.map((item) =>
+    `${item.name} × ${item.quantity} — ${(item.price * item.quantity).toLocaleString('ru-RU')} ₽`)
+  const text = [
+    '🛒 НОВЫЙ ЗАПРОС НА ЗАКАЗ',
+    `Имя: ${name}`,
+    `${contactLabels[method]}: ${contactValue}`,
+    '',
+    ...itemsList,
+    '',
+    `Итого без доставки: ${body.total.toLocaleString('ru-RU')} ₽`,
+    'Доставка: рассчитывается индивидуально',
+    'Сумма по данным корзины; окончательную цену подтверждает менеджер.',
+  ].join('\n')
+
+  if (!await deliverLead({ id: requestId, kind: 'order', text })) {
+    return NextResponse.json({ error: 'Не удалось подтвердить отправку заказа', requestId }, { status: 503 })
+  }
+
+  return NextResponse.json({ success: true, message: 'Заказ успешно отправлен', orderId: requestId, requestId })
 }
