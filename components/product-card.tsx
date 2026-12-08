@@ -103,7 +103,7 @@ export function ProductCard({ product: catalogProduct, priority = false }: Produ
           )}
           {totalStock === 0 && (
             <span className="px-2 py-0.5 rounded-md bg-amber-500/90 text-white text-[11px] font-medium backdrop-blur-sm">
-              {supplierOffer?.availability === "supplier_stock" ? "Остаток у Lincer уточняйте" : "Под заказ"}
+              {supplierOffer?.availability === "supplier_stock" ? "Наличие уточняйте" : "Под заказ"}
             </span>
           )}
         </div>
@@ -127,7 +127,7 @@ export function ProductCard({ product: catalogProduct, priority = false }: Produ
             </span>
           )}
         </div>
-        {supplierOffer && <span className="text-[11px] text-muted-foreground">Цена Lincer на {LINCER_PILOT_CHECKED_ON}</span>}
+        {supplierOffer && <span className="text-[11px] text-muted-foreground">Цена на {LINCER_PILOT_CHECKED_ON}</span>}
         <span className="text-xs text-muted-foreground">
           {product.surface} / {product.color}
         </span>

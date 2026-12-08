@@ -36,7 +36,7 @@ export async function generateMetadata({
   const isUnit = ["Мозаика", "Ступень", "Плинтус", "Вставка", "Панно"].includes(product.product_type ?? "")
   const priceUnit = isUnit ? "₽/шт" : "₽/м²"
   const hasPrice = product.price_retail > 0
-  const pricePrefix = getLincerPilotOffer(product) ? `Цена поставщика на ${LINCER_PILOT_CHECKED_ON}` : "Актуальная цена"
+  const pricePrefix = getLincerPilotOffer(product) ? `Цена на ${LINCER_PILOT_CHECKED_ON}` : "Актуальная цена"
   const priceText = hasPrice
     ? `${pricePrefix}: ${product.price_retail.toLocaleString("ru-RU")} ${priceUnit}.`
     : "Уточните актуальную цену и наличие у менеджера."
@@ -108,7 +108,7 @@ export default async function ProductPage({
 
   const supplierPilot = getLincerPilotOffer(product)
   const displayPrice = product.price_retail > 0
-    ? `${supplierPilot ? `Цена Lincer на ${LINCER_PILOT_CHECKED_ON}` : "Цена"}: ${product.price_retail} ${priceUnit}.`
+    ? `${supplierPilot ? `Цена на ${LINCER_PILOT_CHECKED_ON}` : "Цена"}: ${product.price_retail} ${priceUnit}.`
     : "Цена по запросу."
   // Do not publish dated public supplier prices as live merchant Offer data.
   const productSchema = product.price_retail > 0 && !supplierPilot ? {

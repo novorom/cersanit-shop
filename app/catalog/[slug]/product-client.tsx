@@ -268,7 +268,7 @@ export function ProductPageClient({ slug }: { slug: string }) {
 
             {supplierOffer && (
               <p className="text-xs text-muted-foreground">
-                Цена Lincer на {LINCER_PILOT_CHECKED_ON}. <a href={supplierOffer.source} className="underline" target="_blank" rel="noopener noreferrer">Карточка поставщика</a>. Код Lincer: {supplierOffer.supplierItemCode}. Цену и наличие подтверждаем при заказе.
+                Цена на {LINCER_PILOT_CHECKED_ON}. Актуальные условия подтвердим при заказе.
               </p>
             )}
 
@@ -278,7 +278,7 @@ export function ProductPageClient({ slug }: { slug: string }) {
                 <div className={`h-2 w-2 rounded-full ${totalStock > 0 ? "bg-green-500" : "bg-destructive"}`} />
                 <span className="text-sm font-medium text-foreground">
                   {supplierOffer?.availability === "supplier_stock"
-                    ? `У Lincer на ${LINCER_PILOT_CHECKED_ON}: ${supplierOffer.quantityAtSupplier.toLocaleString("ru-RU")} м²`
+                    ? `Остаток на ${LINCER_PILOT_CHECKED_ON}: ${supplierOffer.quantityAtSupplier.toLocaleString("ru-RU")} м². Уточняйте при заказе.`
                     : totalStock > 0 ? "В наличии" : "Под заказ"}
                 </span>
               </div>
@@ -417,7 +417,7 @@ export function ProductPageClient({ slug }: { slug: string }) {
             {/* Quick info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
               {[
-                { icon: Truck, label: "Доставка", value: "от 1-2 дней" },
+                { icon: Truck, label: "Доставка", value: supplierOffer ? "По договорённости" : "от 1-2 дней" },
                 { icon: ShieldCheck, label: "Гарантия", value: "Сертификат" },
               ].map((item) => (
                 <div
