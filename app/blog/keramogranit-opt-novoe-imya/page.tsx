@@ -3,6 +3,7 @@ import { COMPANY_NAME, SITE_URL } from "@/lib/seo-data"
 
 export const metadata = {
   title: `Керамогранит Опт — ваш надежный поставщик плитки в Санкт-Петербурге`,
+  alternates: { canonical: `${SITE_URL}/blog/keramogranit-opt-novoe-imya` },
   description: `Почему выгодно покупать плитку и керамогранит в магазине ${COMPANY_NAME}. Склад в Янино, оптовые цены и быстрая доставка.`,
 }
 
@@ -47,8 +48,8 @@ export default function BlogBrandPage() {
       </p>
       <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
         <li><Link href="/catalog?product_type=Керамогранит" className="text-primary hover:underline">Керамогранит под дерево и мрамор</Link></li>
-        <li><Link href="/catalog?product_type=Керамическая плитка" className="text-primary hover:underline">Плитка для ванной и кухни</Link></li>
-        <li><Link href="/catalog?product_type=Мозаика" className="text-primary hover:underline">Дизайнерская мозаика на сетке</Link></li>
+        <li><Link href="/plitka-dlya-vannoj-spb" className="text-primary hover:underline">Плитка для ванной</Link></li>
+        <li><Link href="/mozaika-spb" className="text-primary hover:underline">Дизайнерская мозаика на сетке</Link></li>
         <li><Link href="/catalog?product_type=Ступени" className="text-primary hover:underline">Ступени для лестниц</Link></li>
       </ul>
 
