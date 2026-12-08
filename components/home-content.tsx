@@ -36,19 +36,30 @@ const homeFaq = [
 ]
 
 const TOP_COLLECTIONS = [
-  { id: 1, name: "Scarlett", slug: "scarlett", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/463/400_400_1/46351b2a080c05738c5bb5478cf5a888.webp" },
-  { id: 2, name: "ML4A093", slug: "ml4a093", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/52a/400_400_1/hgdawantgiuobgrcedhpcdzxuw9c74vg.webp" },
-  { id: 3, name: "KM6060G0432R", slug: "km6060g0432r", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/a23/400_400_1/qaogznk3rafoy1cxgitbnhky1qmd32ix.webp" },
-  { id: 4, name: "FS4R452", slug: "fs4r452", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/693/400_400_1/sutzkomzee6v5vlro7abqmta8c1xe0hm.webp" },
-  { id: 5, name: "SG701590R", slug: "sg701590r", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/iblock/598/8vx15hmo786thu21kktqxhxg7j6firyu.webp" },
-  { id: 6, name: "SG526520R", slug: "sg526520r", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c06/400_400_1/2icltbmwudr3p35wuoammfu10ltoiko8.webp" },
-  { id: 7, name: "Dako", slug: "dako", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/c10/400_400_1/608m1icvhds3rbw6ykn5p9di4g2x4f78.webp" },
-  { id: 8, name: "A17914", slug: "a17914", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/09d/400_400_1/z38ajz4tn8ijg0ftrlvjvu6n0oz0jvuu.webp" },
-  { id: 9, name: "DD200620R", slug: "dd200620r", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/ec3/400_400_1/4ule6tpom5do2c6jq3mpc3uwmkznncuu.webp" },
-  { id: 10, name: "Лейла", slug: "лейла", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/49f/400_400_1/49f16f29896a552fde9366a2401c2e80.webp" },
-  { id: 11, name: "Armani", slug: "armani", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/58b/400_400_1/lgrm6gv4ntazjgykj4dmob7bylt7zum0.webp" },
-  { id: 12, name: "Camelot", slug: "camelot", image: "https://www.opt-plitki-spb.ru/upload/dev2fun.imagecompress/webp/resize_cache/iblock/91d/400_400_1/91df86fbe33980a6272cac31af9d41ad.webp" }
+  { id: 1, name: "Scarlett", slug: "scarlett" },
+  { id: 2, name: "ML4A093", slug: "ml4a093" },
+  { id: 3, name: "KM6060G0432R", slug: "km6060g0432r" },
+  { id: 4, name: "FS4R452", slug: "fs4r452" },
+  { id: 5, name: "SG701590R", slug: "sg701590r" },
+  { id: 6, name: "SG526520R", slug: "sg526520r" },
+  { id: 7, name: "Dako", slug: "dako" },
+  { id: 8, name: "A17914", slug: "a17914" },
+  { id: 9, name: "DD200620R", slug: "dd200620r" },
+  { id: 10, name: "Лейла", slug: "лейла" },
+  { id: 11, name: "Armani", slug: "armani" },
+  { id: 12, name: "Camelot", slug: "camelot" }
 ]
+
+// Local WebP copies of verified photos from the matching Lincer collection or SKU page.
+const HOME_COLLECTION_PHOTOS: Partial<Record<number, string>> = {
+  1: "/images/home-collections/scarlett.webp",
+  12: "/images/home-collections/camelot.webp",
+  10: "/images/home-collections/leyla.webp",
+  2: "/images/home-collections/ml4a093.webp",
+  4: "/images/home-collections/fs4r452.webp",
+  3: "/images/home-collections/km6060g0432r.webp",
+  5: "/images/home-collections/sg701590r.webp",
+}
 
 export function HomeContent() {
   const { products } = useProducts()
@@ -203,23 +214,34 @@ export function HomeContent() {
               <Link
                 key={collection.id}
                 href={`/collections/${collection.slug}`}
-                className="group snap-start shrink-0 w-56 lg:w-64 flex flex-col rounded-xl border border-border overflow-hidden bg-card hover:shadow-lg transition-all duration-300"
+                className="group snap-start w-44 shrink-0 flex flex-col rounded-xl border border-border overflow-hidden bg-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:w-56 lg:w-64"
               >
-                <div className="relative aspect-square overflow-hidden">
-                  <Image
-                    src={`https://images.weserv.nl/?url=${collection.image.replace("https://","")}&w=512&output=webp&q=80&il`}
-                    alt={collection.name}
-                    fill
-                    priority={collection.id <= 4}
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="256px"
-                  />
+                <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-muted/40">
+                  {HOME_COLLECTION_PHOTOS[collection.id] ? (
+                    <Image
+                      src={HOME_COLLECTION_PHOTOS[collection.id]!}
+                      alt=""
+                      fill
+                      sizes="(max-width: 639px) 176px, (max-width: 1023px) 224px, 256px"
+                      className="object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+                    />
+                  ) : <div
+                    aria-hidden="true"
+                    className="grid -rotate-12 grid-cols-3 gap-1 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+                  >
+                    {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((tile) => (
+                      <span
+                        key={tile}
+                        className={`size-6 rounded-[3px] sm:size-8 ${(tile + collection.id) % 3 === 0 ? "bg-primary/35" : "bg-primary/15"}`}
+                      />
+                    ))}
+                  </div>}
                 </div>
-                <div className="p-4">
-                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                <div className="flex items-center justify-between gap-2 p-4">
+                  <h3 className="break-words font-semibold text-foreground group-hover:text-primary">
                     {collection.name}
                   </h3>
-                  
+                  <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 </div>
               </Link>
             ))}
