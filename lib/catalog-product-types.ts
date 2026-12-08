@@ -1,6 +1,8 @@
 export function normalizeProductType(value: string) {
   const name = value.trim().toLowerCase()
   if (name === "керамическая плитка" || name === "плитка") return "Плитка"
+  if (name === "мозаика") return "Мозаика"
+  if (name === "керамогранит") return "Керамогранит"
   if (name === "ступени" || name === "ступень") return "Ступень"
   return value.trim()
 }
@@ -29,9 +31,13 @@ export function matchesProductType(product: CatalogProductType, values: string[]
   // Some imported items explicitly named «Плитка» have a generic porcelain
   // category and no material. Keep them discoverable as tile too, without
   // changing their stored classification or matching an explicit porcelain item.
+  const name = product.name.trim()
+  if (types.includes("Мозаика") && type === "Керамогранит" && /(?:^|[^а-яё])мозаика(?:$|[^а-яё])/i.test(name)) return true
+
+  const material = product.material_type?.trim()
   return types.includes("Плитка")
     && type === "Керамогранит"
-    && !product.material_type?.trim()
-    && /^плитка(?:\s|$)/i.test(product.name.trim())
-    && !/керамогранит/i.test(product.name)
+    && (!material || normalizeProductType(material) === "Плитка")
+    && /^плитка(?:\s|$)/i.test(name)
+    && !/керамогранит/i.test(name)
 }
