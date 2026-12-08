@@ -288,7 +288,7 @@ export default function ContactsPage() {
               </p>
               <p className="text-sm text-muted-foreground">
                 Офис/Склад: Пн-Пт 10:00-16:45<br />
-                Шоурум: ежедневно 10:00-18:00
+                Шоурум: ежедневно 10:00–17:00
               </p>
             </div>
 
@@ -300,7 +300,7 @@ export default function ContactsPage() {
               </p>
               <p className="text-sm text-muted-foreground">
                 Офис/Склад: Пн-Пт 10:00-16:45<br />
-                Шоурум: ежедневно 10:00-18:00
+                Шоурум: ежедневно 10:00–17:00
               </p>
             </div>
           </div>
