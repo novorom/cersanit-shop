@@ -83,14 +83,17 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
     })
   }
 
-  const handleClearAll = () => {
+  const resetCatalog = (clearSearch: boolean) => {
     const url = new URL(window.location.href)
     url.searchParams.delete("product_type")
     url.searchParams.delete("collection")
+    if (clearSearch) url.searchParams.delete("search")
     window.history.replaceState(null, "", url)
     setActiveFilters({})
     setPriceRange([0, 100000])
   }
+
+  const handleClearAll = () => resetCatalog(false)
 
   const filteredProducts = useMemo(() => {
     let result = products.length > 0 ? [...products] : [...initialProducts]
@@ -311,13 +314,13 @@ function CatalogContent({ initialProducts = [] }: { initialProducts?: Product[] 
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">Ничего не найдено</h3>
                 <p className="text-sm text-muted-foreground mb-4 max-w-sm">
-                  Попробуйте изменить параметры фильтрации или сбросить фильтры
+                  {searchQuery ? "Попробуйте другой запрос или вернитесь ко всему каталогу." : "Попробуйте изменить параметры фильтрации или сбросить фильтры."}
                 </p>
                 <button
-                  onClick={handleClearAll}
+                  onClick={() => resetCatalog(Boolean(searchQuery))}
                   className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
                 >
-                  Сбросить фильтры
+                  {searchQuery ? "Очистить поиск и фильтры" : "Сбросить фильтры"}
                 </button>
               </div>
             )}
