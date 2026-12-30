@@ -64,6 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "blog/keramogranit-dlya-balkona-i-terraisy": "2025-04-10",
     "blog/plitka-pod-mramor-v-interere":  "2025-04-20",
     "blog/kak-sozdat-dizajn-vannoj-v-stile-loft": "2025-05-01",
+    "blog/keramogranit-opt-novoe-imya": "2026-04-21",
+    "blog/morozostojkaya-plitka-dlya-ulicy": "2026-03-19",
+    "blog/kak-vybrat-zatirku-po-cvetu": "2026-03-23",
+    "blog/plitka-dlya-doma-chastnogo": "2026-03-30",
+    "blog/kak-ukladyvat-keramogranit-elochkoy": "2026-04-06",
+    "blog/kak-vybrat-keramogranit-dlya-pola": "2026-04-13",
   }
 
   const seoPages: MetadataRoute.Sitemap = Object.entries(seoLandingDates).map(([slug, date]) => ({

@@ -5,7 +5,7 @@ import { ChevronRight } from "lucide-react"
 const SITE_URL = "https://www.opt-plitki-spb.ru"
 
 export const metadata: Metadata = {
-  title: "Блог о плитке и керамограните | Керамогранит Опт",
+  title: "Блог о плитке и керамограните",
   description: "Инструкции по укладке плитки и мозаики, советы по дизайну интерьера, новости бренда Керамогранит Опт. Полезные статьи от официального дилера в Санкт-Петербурге.",
   alternates: { canonical: `${SITE_URL}/blog` },
   openGraph: {
